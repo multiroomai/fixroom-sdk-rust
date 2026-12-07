@@ -17,7 +17,7 @@
 //!
 //! Logging never blocks on the network and never panics into the app:
 //! records go into a bounded queue that one background thread sends in
-//! batches. See `proto/sdk.md` in the Fixroom repository for the contract
+//! batches. See `PROTOCOL.md` in the repository for the contract
 //! every Fixroom SDK follows.
 //!
 //! Features (none by default): `tracing` adds `fixroom::tracing::layer()`, a

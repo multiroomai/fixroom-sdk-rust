@@ -5,11 +5,14 @@ edition = "2021"
 # ureq 3 needs 1.85.
 rust-version = "1.85"
 license = "MIT"
+repository = "https://github.com/multiroomai/fixroom-sdk-rust"
+homepage = "https://github.com/multiroomai/fixroom-sdk-rust"
+documentation = "https://docs.rs/fixroom"
 description = "Send logs, errors and panics from Rust apps to a Fixroom project."
 readme = "README.md"
 keywords = ["logging", "errors", "panic", "tracing", "fixroom"]
 categories = ["development-tools::debugging"]
-include = ["src/**/*.rs", "build.rs", "Cargo.toml", "README.md"]
+include = ["src/**/*.rs", "build.rs", "Cargo.toml", "README.md", "LICENSE", "PROTOCOL.md"]
 
 # Its own workspace, so cargo never takes it for a member of the repository's
 # other Cargo workspace (daemon/).

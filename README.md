@@ -210,21 +210,35 @@ service.
 
 ## Install
 
-Not on crates.io. Every Fixroom serves the crate it was built with from its
-own Cargo registry at `<FIXROOM_PUBLIC_URL>/sdk/cargo/`. Add the registry and
-the crate (the project's Logs Monitoring tab → Setup guide shows the command
-with the real address):
+From crates.io:
+
+```sh
+cargo add fixroom
+```
+
+With the tracing layer: `cargo add fixroom --features tracing` (or
+`--features log`). The crate needs Rust 1.85 or newer.
+
+Or from your own Fixroom host, which serves the crate it was built with from
+its own Cargo registry at `<FIXROOM_PUBLIC_URL>/sdk/cargo/`. Add the
+registry and the crate (the project's Logs Monitoring tab → Setup guide
+shows the command with the real address):
 
 ```sh
 mkdir -p .cargo && (grep -qs '^\[registries\.fixroom\]' .cargo/config.toml || printf '[registries.fixroom]\nindex = "sparse+https://fixroom.example.com/sdk/cargo/"\n' >> .cargo/config.toml) && cargo add fixroom --registry fixroom
 ```
 
-With the tracing layer: `cargo add fixroom --registry fixroom --features tracing`
-(or `--features log`). Cargo.toml then has
+Cargo.toml then has
 
 ```toml
 fixroom = { version = "0.1.2", registry = "fixroom" }
 ```
 
-Commit `.cargo/config.toml`, so CI finds the registry. The crate needs Rust
-1.85 or newer.
+Commit `.cargo/config.toml`, so CI finds the registry.
+
+### Releasing a version
+
+Bump `version` in `Cargo.toml`, then push a `v<version>` tag: the release
+workflow tests the crate and publishes it to crates.io. A version never
+changes once released. The wire format and behaviour every Fixroom SDK
+shares are in [PROTOCOL.md](PROTOCOL.md).
