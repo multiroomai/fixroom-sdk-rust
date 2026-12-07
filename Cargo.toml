@@ -1,0 +1,36 @@
+[package]
+name = "fixroom"
+version = "0.1.2"
+edition = "2021"
+# ureq 3 needs 1.85.
+rust-version = "1.85"
+license = "MIT"
+description = "Send logs, errors and panics from Rust apps to a Fixroom project."
+readme = "README.md"
+keywords = ["logging", "errors", "panic", "tracing", "fixroom"]
+categories = ["development-tools::debugging"]
+include = ["src/**/*.rs", "build.rs", "Cargo.toml", "README.md"]
+
+# Its own workspace, so cargo never takes it for a member of the repository's
+# other Cargo workspace (daemon/).
+[workspace]
+
+[dependencies]
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing-core = { version = "0.1.32", optional = true, default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.18", optional = true, default-features = false, features = ["std", "registry"] }
+log = { version = "0.4.21", optional = true, features = ["std", "kv"] }
+
+[features]
+default = []
+# `fixroom::tracing::layer()`. A layer needs only tracing-core, so no optional
+# dependency is named `tracing` and the feature can be: features list the
+# dependencies by name (no `dep:` syntax), as the Fixroom host's registry
+# index expects.
+tracing = ["tracing-core", "tracing-subscriber"]
+
+[dev-dependencies]
+tracing = "0.1.40"
+tracing-subscriber = { version = "0.3.18", default-features = false, features = ["std", "registry", "fmt"] }
